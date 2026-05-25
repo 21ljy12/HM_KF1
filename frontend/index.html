@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="校园智慧服务 Web 端门户" />
+    <title>校园智慧服务 Web 端门户</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳转到主要内容</a>
+
+    <header class="app-header">
+      <nav class="topbar" aria-label="主导航">
+        <a class="brand" href="#home" aria-label="校园智慧服务首页">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>
+            <strong>校园智慧服务</strong>
+            <small>Smart Campus Portal</small>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">打开导航菜单</span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="site-nav" id="site-nav">
+          <a href="#notices">通知</a>
+          <a href="#timetable">课表</a>
+          <a href="#map">地图</a>
+          <a href="#lost">失物招领</a>
+          <a class="nav-action" href="#auth">登录</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section" id="home">
+        <div class="hero-content">
+          <p class="eyebrow">校园服务</p>
+          <h1>一个入口处理校园日常服务</h1>
+          <p class="hero-copy">
+            登录后查看通知、课表、校园导航与失物招领信息。
+          </p>
+          <div class="hero-actions" aria-label="快捷操作">
+            <a class="button primary" href="#auth">立即登录</a>
+          </div>
+        </div>
+        <div class="phone-preview" aria-label="移动端预览">
+          <div class="phone-frame">
+            <div class="phone-status"></div>
+            <div class="phone-card">
+              <span>今日课程</span>
+              <strong>移动应用开发</strong>
+              <small>10:10 - 11:50 | 教学楼 A302</small>
+            </div>
+            <div class="phone-list">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section auth-section" id="auth" aria-labelledby="auth-title">
+        <div class="section-heading">
+          <p class="eyebrow">账号服务</p>
+          <h2 id="auth-title">登录 / 注册</h2>
+          <p>支持学号、手机号与邮箱校验，表单会即时给出清晰反馈。</p>
+        </div>
+        <div class="auth-layout">
+          <div class="auth-panel">
+            <div class="segmented" role="tablist" aria-label="认证方式">
+              <button class="segment active" type="button" data-auth-mode="login" role="tab" aria-selected="true">登录</button>
+              <button class="segment" type="button" data-auth-mode="register" role="tab" aria-selected="false">注册</button>
+            </div>
+            <form class="auth-form" id="auth-form" novalidate>
+              <div class="field">
+                <label for="student-id">学号</label>
+                <input id="student-id" name="studentId" type="text" inputmode="numeric" autocomplete="username" placeholder="例如 20230101" required />
+                <small class="error-message"></small>
+              </div>
+              <div class="field register-only">
+                <label for="phone">手机号</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="11 位手机号" />
+                <small class="error-message"></small>
+              </div>
+              <div class="field register-only">
+                <label for="email">邮箱</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+                <small class="error-message"></small>
+              </div>
+              <div class="field">
+                <label for="password">密码</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="至少 6 位" required />
+                <small class="error-message"></small>
+              </div>
+              <button class="button primary full" type="submit">登录</button>
+              <p class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section notice-section app-section locked" id="notices" aria-labelledby="notice-title">
+        <div class="section-heading inline">
+          <div>
+            <p class="eyebrow">通知公告</p>
+            <h2 id="notice-title">校园通知公告</h2>
+          </div>
+          <button class="button secondary compact" type="button" id="refresh-notices">刷新</button>
+        </div>
+        <div class="notice-ticker" aria-label="滚动公告">
+          <div class="ticker-track" id="ticker-track"></div>
+        </div>
+        <div class="notice-grid" id="notice-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="section timetable-section app-section locked" id="timetable" aria-labelledby="timetable-title">
+        <div class="section-heading">
+          <p class="eyebrow">动态查询</p>
+          <h2 id="timetable-title">课表查询</h2>
+          <p>输入学号或选择班级后查看课表。</p>
+        </div>
+        <form class="query-form" id="timetable-form">
+          <div class="field">
+            <label for="query-student">学号</label>
+            <input id="query-student" name="studentId" type="text" inputmode="numeric" placeholder="20230101" />
+          </div>
+          <div class="field">
+            <label for="query-class">班级</label>
+            <select id="query-class" name="className">
+              <option value="软件工程 2301">软件工程 2301</option>
+              <option value="物联网 2302">物联网 2302</option>
+              <option value="数字媒体 2303">数字媒体 2303</option>
+            </select>
+          </div>
+          <button class="button primary" type="submit">加载课表</button>
+        </form>
+        <div class="timetable-list" id="timetable-list" aria-live="polite"></div>
+      </section>
+
+      <section class="section map-section app-section locked" id="map" aria-labelledby="map-title">
+        <div class="section-heading">
+          <p class="eyebrow">校园导航</p>
+          <h2 id="map-title">校园地图</h2>
+          <p>移动端使用嵌入式地图容器，提供常用地点快速定位和路线提示。</p>
+        </div>
+        <div class="map-layout">
+          <div class="map-canvas" role="img" aria-label="校园地图示意图">
+            <span class="pin pin-library" data-place="图书馆"></span>
+            <span class="pin pin-canteen" data-place="食堂"></span>
+            <span class="pin pin-lab" data-place="实验楼"></span>
+            <span class="pin pin-gym" data-place="体育馆"></span>
+          </div>
+          <div class="map-tools">
+            <button class="place-button active" type="button" data-place="图书馆" data-route="从校门步行约 6 分钟，经林荫大道到达图书馆。">图书馆</button>
+            <button class="place-button" type="button" data-place="食堂" data-route="从教学楼 A 区步行约 4 分钟到达二号食堂。">食堂</button>
+            <button class="place-button" type="button" data-place="实验楼" data-route="从图书馆向东步行约 5 分钟到达实验楼。">实验楼</button>
+            <button class="place-button" type="button" data-place="体育馆" data-route="从宿舍区骑行约 7 分钟到达体育馆。">体育馆</button>
+            <p class="route-card" id="route-card" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lost-section app-section locked" id="lost" aria-labelledby="lost-title">
+        <div class="section-heading">
+          <p class="eyebrow">图片预览</p>
+          <h2 id="lost-title">失物招领</h2>
+          <p>发布信息时可上传图片并立即预览，浏览区实时添加最新记录。</p>
+        </div>
+        <div class="lost-layout">
+          <form class="lost-form" id="lost-form">
+            <div class="field">
+              <label for="item-title">物品名称</label>
+              <input id="item-title" name="title" type="text" placeholder="例如 校园卡" required />
+            </div>
+            <div class="field">
+              <label for="item-location">发现地点</label>
+              <input id="item-location" name="location" type="text" placeholder="例如 图书馆二楼" required />
+            </div>
+            <div class="field">
+              <label for="item-desc">补充说明</label>
+              <textarea id="item-desc" name="description" rows="4" placeholder="颜色、时间、联系方式等"></textarea>
+            </div>
+            <div class="field">
+              <label for="item-image">上传图片</label>
+              <input id="item-image" name="image" type="file" accept="image/*" />
+            </div>
+            <div class="image-preview" id="image-preview" aria-live="polite">图片预览区域</div>
+            <button class="button primary full" type="submit">发布信息</button>
+          </form>
+          <div class="lost-list" id="lost-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>校园智慧服务 Web 端门户</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

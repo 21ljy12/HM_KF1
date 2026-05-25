@@ -1,0 +1,9 @@
+target/
+backend/target/
+backend/backend/data/
+backend/uploads/
+screenshots/
+video/
+.agent/
+.codex/
+

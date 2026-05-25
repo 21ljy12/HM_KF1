@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+  <title id="title">失物招领占位图</title>
+  <desc id="desc">校园服务风格的卡片、钥匙和校园卡插画。</desc>
+  <rect width="640" height="400" fill="#edf4f8"/>
+  <rect x="86" y="86" width="468" height="228" rx="8" fill="#ffffff" stroke="#dce4ea" stroke-width="4"/>
+  <rect x="126" y="126" width="214" height="134" rx="8" fill="#147c7d"/>
+  <rect x="154" y="154" width="104" height="16" rx="8" fill="#ffffff" opacity=".9"/>
+  <rect x="154" y="188" width="146" height="12" rx="6" fill="#ffffff" opacity=".7"/>
+  <rect x="154" y="216" width="118" height="12" rx="6" fill="#ffffff" opacity=".7"/>
+  <circle cx="432" cy="174" r="42" fill="#d9543f"/>
+  <circle cx="432" cy="174" r="18" fill="#ffffff"/>
+  <path d="M462 203l34 34m-6-6l22-22m-34 34l20 20" fill="none" stroke="#bd7b18" stroke-width="16" stroke-linecap="round"/>
+  <rect x="118" y="300" width="404" height="18" rx="9" fill="#dce4ea"/>
+</svg>
